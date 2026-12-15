@@ -4,10 +4,10 @@
 {% load quill_to_email %}
 
 {% block title %}{{ title }}{% endblock %}
+{% block og_title %}{{title }}{% endblock %}
 
-{% block description %}
-{{ description }}
-{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+{% block og_description %}{{ description }}{% endblock %}
 
 {% block head %}
 {{ block.super }}

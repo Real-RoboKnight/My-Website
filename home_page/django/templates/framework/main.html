@@ -5,7 +5,6 @@
 <html lang="en" data-bs-theme="dark">
 
 <head>
-    <title>{% block title %}{% endblock %} - Dylan Shah</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/static/custom.css">
@@ -26,7 +25,13 @@
     <script defer src="/static/katex/katex.min.js"></script>
     <script defer src="/static/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
 
+    <title>{% block title %}{% endblock %} — Dylan Shah</title>
+    <meta property="og:title" content="{% block og_title %}{% endblock %} — Dylan Shah">
+    <meta property="og:type" content="website">
     <meta name="description" content="{% block description %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://dylan-shah.com/static/logo.png{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
     {% block head %}{% endblock %}
 </head>
 
