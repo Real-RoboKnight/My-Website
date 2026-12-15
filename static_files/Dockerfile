@@ -6,7 +6,7 @@ RUN npm install sass bootstrap
 # ENV SASS_PATH=node_modules 
 
 COPY Bootstrap /app
-RUN npx sass --load-path=node_modules --quiet-deps ./custom.scss custom.css
+RUN npx sass --load-path=node_modules --quiet-deps --style=compressed --no-source-map ./custom.scss custom.css
 
 FROM node AS typescript-compiler
 
@@ -26,8 +26,8 @@ WORKDIR /app
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/nginx.conf
 
+
 COPY --from=bootstrap /app/custom.css /app
-COPY --from=bootstrap /app/custom.css.map /app
 # COPY --from=bootstrap /app/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js /app
 # COPY --from=bootstrap /app/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js.map /app
 
