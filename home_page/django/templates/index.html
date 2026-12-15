@@ -5,15 +5,17 @@
 {% block title %}Home Page{% endblock %}
 {% block og_title %}Home Page{% endblock %}
 
-{% block description %}Dylan Shah's website's home page. It features different accomplishments by her. It serves as a digital résumé for them.{% endblock %}
-{% block og_description %}Dylan Shah's website's home page. It features different accomplishments by her. It serves as a digital résumé for them.{% endblock %}
+{% block description %}Dylan Shah's website's home page. It features different accomplishments by her. It serves as a
+digital résumé for them.{% endblock %}
+{% block og_description %}Dylan Shah's website's home page. It features different accomplishments by her. It serves as a
+digital résumé for them.{% endblock %}
 
 {% block body %}
 <div class="row">
     <div class="col-lg-8">
         {% for post_stream in wide_post_streams %}
         <div class="vstack">
-            <h2 class="mb-3 ">{{ post_stream.title }}</h2>
+            <h2 class="mb-3 py-2"><strong>{{ post_stream.title }}</strong></h2>
             {% for post in post_stream.posts %}
             <a class="text-decoration-none text-reset d-block" href="{% url 'post' slug=post.slug %}">
                 <div class="card mb-3 border-primary">
@@ -30,7 +32,7 @@
     <div class="col-lg-4">
         {% for post_stream in narrow_post_streams %}
         <div class="vstack">
-            <h2 class="mb-3 ">{{ post_stream.title }}</h2>
+            <h2 class="mb-3 py-2"><strong>{{ post_stream.title }}</strong></h2>
             {% for post in post_stream.posts %}
             <a class="text-decoration-none text-reset d-block" href="{% url 'post' slug=post.slug %}">
                 <div class="card mb-3 border-secondary">
